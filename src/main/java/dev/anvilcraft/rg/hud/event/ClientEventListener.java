@@ -8,21 +8,22 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.event.RenderHudLayerEvent;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix3x2fStack;
 
-@EventBusSubscriber(modid = GuGuHud.MODID)
+@EventBusSubscriber(modid = GuGuHud.MODID, value = Dist.CLIENT)
 public class ClientEventListener {
     @SubscribeEvent
-    public static void onGuiLayerRender(@NotNull RenderGuiLayerEvent.Post event) {
+    public static void onGuiLayerRender(@NotNull RenderHudLayerEvent.Post event) {
         if (event.getName().compareTo(Identifier.withDefaultNamespace("hotbar")) != 0) return;
         if (!GuGuHudRgRules.showHud) return;
         if (Minecraft.getInstance().gui.hud.isHidden() && !GuGuHudRgRules.alwaysShow) return;
         GuiGraphicsExtractor graphics = event.getGuiGraphics();
-        DeltaTracker partialTick = event.getPartialTick();
+        DeltaTracker partialTick = Minecraft.getInstance().getDeltaTracker();
         Matrix3x2fStack pose = graphics.pose();
         int yOffset = 3;
         for (HudRow row : HudRowManager.HUD_ROW_REGISTRY) {
