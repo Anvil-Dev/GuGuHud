@@ -18,9 +18,9 @@ public class GuGuHud {
 
     public GuGuHud(IEventBus modEventBus, ModContainer modContainer) throws Exception {
         if (!FMLEnvironment.getDist().isClient()) return;
-        Class<?> client = GuGuHud.class.getClassLoader().loadClass("dev.anvilcraft.rg.hud.row.HudRowManager");
-        Method method = client.getMethod("register", IEventBus.class);
-        method.invoke(null, modEventBus);
+        Class<?> client = GuGuHud.class.getClassLoader().loadClass("dev.anvilcraft.rg.hud.client.GuGuHudClient");
+        Method method = client.getMethod("init", IEventBus.class, ModContainer.class);
+        method.invoke(null, modEventBus, modContainer);
     }
 
     public static @NotNull Identifier of(String path) {
